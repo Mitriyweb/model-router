@@ -7,16 +7,16 @@ Universal AI proxy with Anthropic and OpenAI APIs that lets **Claude Code**, **C
 | Provider | Free Tier Limit | API Type | Best For |
 |---|---|---|---|
 | **Cerebras** | Trial: 1M+ tokens / day | OpenAI-compatible | Ultra-fast Qwen 3.8 27B inference |
-| **Groq** | 10 RPM / 8k TPM / 100 RPD | OpenAI-compatible | Fast multimodal Qwen 3.8 27B preview with tool calling |
 | **Google Gemini** | 15 RPM / 1M TPM / 1.5k RPD | Gemini API | Large context windows (>4k tokens) |
 | **OpenRouter** | 20 RPM / 50 RPD (free models) | OpenAI-compatible | Broad selection of open models |
 | **NVIDIA NIM** | 40 RPM / 1,000 requests | OpenAI-compatible | 90+ models (Llama, DeepSeek, Phi) |
+| **Groq** | 10 RPM / 8k TPM / 100 RPD | OpenAI-compatible | Stable GPT-OSS 120B reasoning and tool use (text only) |
 | **Hugging Face** | Varies by upstream provider | OpenAI-compatible | Access models via HF Inference Providers (Groq, Cerebras, Together, etc.) |
 | **Cloudflare AI** | 60 RPM / 10k RPD | Cloudflare AI | Serverless edge inference |
 | **Cohere** | 10 RPM / 100 RPD | Cohere Chat v2 | Command A+ with advanced RAG, vision, and tool use |
 | **Local (Ollama)** | Unlimited | OpenAI-compatible | Fully offline & private execution |
 
-> **Groq model note:** the default `qwen/qwen3.8-27b` is currently a Preview model. Groq warns that Preview models may be discontinued at short notice. Groq also lists stable GPT-OSS models, but those are text-only and therefore are not drop-in replacements for image-capable requests. Override `GROQ_MODEL` if you prefer a different supported model.
+> **Groq model note:** the default is `openai/gpt-oss-120b`, a stable Production model available on Groq Free Plan. It supports reasoning and tool use but is text-only; image requests must be handled by another provider. Free Plan limits are 10 RPM, 8,000 TPM, and 100 RPD. Override `GROQ_MODEL` to use another supported model.
 
 ---
 
@@ -43,7 +43,7 @@ Both endpoints accept compressed request bodies — send `Content-Encoding: gzip
 | `GET /health` | Health check |
 | `POST /reset`, `/reset-state`, `/v1/reset` | Reset rate-limiter state (requires `ROUTER_AUTH_TOKEN`) |
 
-Per-provider routes are also available: `POST /v1/providers/{provider}/messages` and `POST /v1/providers/{provider}/chat/completions`, where `{provider}` is any registered tier (for example `groq`). The same tier can be selected with the `x-router-provider` / `x-router-tier` header or with a provider-prefixed model name such as `groq/qwen/qwen3.8-27b`. `x-router-private: true` restricts routing to the local tier, and `x-router-auth-token` is accepted on the reset endpoints. Every response carries `x-request-id` and `x-router-tier`.
+Per-provider routes are also available: `POST /v1/providers/{provider}/messages` and `POST /v1/providers/{provider}/chat/completions`, where `{provider}` is any registered tier (for example `groq`). The same tier can be selected with the `x-router-provider` / `x-router-tier` header or with a provider-prefixed model name such as `groq/openai/gpt-oss-120b`. `x-router-private: true` restricts routing to the local tier, and `x-router-auth-token` is accepted on the reset endpoints. Every response carries `x-request-id` and `x-router-tier`.
 
 Copy `.env.example` to `.env` to configure providers and router behavior. The generated example is the source of truth for all supported variables; the most relevant router settings are `FALLBACK_ORDER`, `ROUTER_STRICT_FALLBACK_ORDER`, `ROUTER_DISABLE_CACHE`, `ROUTER_CACHE_TTL_MS`, `ROUTER_CACHE_MAX_ENTRIES`, `ROUTER_HOST`, `PORT`, `LOG_LEVEL`, `ROUTER_AUTH_TOKEN`, `ROUTER_MAX_BODY_BYTES`, `ROUTER_CORS_ORIGIN`, `ROUTER_MAX_CONTEXT_TOKENS`, and `RATE_LIMIT_STATE_FILE`. Run `model-router --help` for a compact reference.
 

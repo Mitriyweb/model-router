@@ -284,11 +284,6 @@
       <div class="provider-desc">Ultra-fast Qwen 3.8 27B, trial-tier daily budget with finite usage</div>
     </div>
     <div class="provider-card">
-      <div class="provider-header"><span class="provider-name">Groq</span><span class="provider-tag free">Free · Preview</span></div>
-      <div class="provider-limit">10 RPM / 8k TPM / 100 RPD</div>
-      <div class="provider-desc">Qwen 3.8 27B multimodal preview with fast tool calling; preview models may be discontinued</div>
-    </div>
-    <div class="provider-card">
       <div class="provider-header"><span class="provider-name">Google Gemini</span><span class="provider-tag free">Free</span></div>
       <div class="provider-limit">15 RPM / 1M TPM / 1.5k RPD</div>
       <div class="provider-desc">Best for large context windows (&gt;4k tokens) via Gemini 3.8 Flash</div>
@@ -302,6 +297,11 @@
       <div class="provider-header"><span class="provider-name">NVIDIA NIM</span><span class="provider-tag free">Free</span></div>
       <div class="provider-limit">40 RPM / 1,000 requests</div>
       <div class="provider-desc">90+ GPU-accelerated models: Llama, DeepSeek, Phi, Qwen</div>
+    </div>
+    <div class="provider-card">
+      <div class="provider-header"><span class="provider-name">Groq</span><span class="provider-tag free">Free · Production</span></div>
+      <div class="provider-limit">10 RPM / 8k TPM / 100 RPD</div>
+      <div class="provider-desc">Stable GPT-OSS 120B with reasoning and tool use; text-only</div>
     </div>
     <div class="provider-card">
       <div class="provider-header"><span class="provider-name">Hugging Face</span><span class="provider-tag free">Free</span></div>
@@ -345,8 +345,8 @@
                          │
         ┌────────────────┼────────────────┐
         ▼                ▼                ▼
-  <span class="hi3">Cerebras</span>         <span class="hi3">Groq</span>             <span class="hi3">Gemini</span>
-  <span class="hi3">OpenRouter</span>      <span class="hi3">NVIDIA</span>            <span class="hi3">Cloudflare</span>
+  <span class="hi3">Cerebras</span>         <span class="hi3">Gemini</span>            <span class="hi3">OpenRouter</span>
+  <span class="hi3">NVIDIA</span>          <span class="hi3">Groq</span>              <span class="hi3">Cloudflare</span>
   <span class="hi3">Hugging Face</span>     <span class="hi3">Cohere</span>            <span class="hi3">Ollama</span>
 </pre>
   </div>
@@ -390,7 +390,7 @@
         <span class="val">x-router-provider</span>: groq<br>
         <span class="val">x-router-tier</span>: gemini<br>
         <span class="val">x-router-private</span>: true<br>
-        model: <span class="val">groq/qwen/qwen3.8-27b</span>
+        model: <span class="val">groq/openai/gpt-oss-120b</span>
       </div>
       <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.8rem">Pin one provider, restrict to local Ollama, or prefix the model name.</p>
     </div>
@@ -399,7 +399,7 @@
     <div style="font-weight:600;margin-bottom:0.6rem">Runtime configuration</div>
     <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem">Both request APIs accept <code style="color:#e06c75">gzip</code>, <code style="color:#e06c75">deflate</code>, and <code style="color:#e06c75">br</code> bodies, capped after decompression by <code style="color:#e06c75">ROUTER_MAX_BODY_BYTES</code>. Copy <code style="color:#e06c75">.env.example</code> to <code style="color:#e06c75">.env</code> to configure providers and router behavior. Logs go to stdout/stderr; <code style="color:#e06c75">LOG_LEVEL=info</code> (default) prints startup and routing messages, <code style="color:#e06c75">debug</code> adds detail, and <code style="color:#e06c75">silent</code> disables them.</p>
     <div class="code-block" style="margin-bottom:0">
-      <span class="val">FALLBACK_ORDER</span>=cerebras,groq,gemini,openrouter,nvidia,huggingface,cloudflare,cohere,local<br>
+      <span class="val">FALLBACK_ORDER</span>=cerebras,gemini,openrouter,nvidia,groq,huggingface,cloudflare,cohere,local<br>
       <span class="val">ROUTER_HOST</span>=127.0.0.1<br>
       <span class="val">LOG_LEVEL</span>=info<br>
       <span class="val">ROUTER_DISABLE_CACHE</span>=false<br>
@@ -474,19 +474,9 @@
       <div style="font-weight:600;margin-bottom:0.6rem">Got 502 errors?</div>
       <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.6">You hit the rate limit of your only active provider. Fix: add more provider keys to <code style="color:#e06c75">.env</code> and set a fallback chain:</p>
       <div class="code-block" style="margin-top:0.6rem">
-        <span class="val">FALLBACK_ORDER</span>=groq,gemini,cerebras
+        <span class="val">FALLBACK_ORDER</span>=gemini,cerebras,groq
       </div>
     </div>
-  </div>
-
-  <!-- E2E TESTING -->
-  <div style="background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.2);border-radius:var(--radius);padding:1.4rem;margin-top:2rem">
-    <div style="font-weight:600;margin-bottom:0.6rem;color:var(--accent2)">🧪 E2E Adapter Testing</div>
-    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem">Run direct live checks against configured provider APIs to verify keys, provider accessibility, and stream functionality with minimal token usage (<code style="color:#e06c75">maxTokens: 5</code>):</p>
-    <div class="code-block">
-      <span class="cmd2">bun run test:e2e</span>
-    </div>
-    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.6rem">E2E tests do not run during CI or pre-commit checks. An adapter is tested only if its corresponding key exists in <code style="color:#e06c75">.env</code>.</p>
   </div>
 </section>
 

@@ -70,16 +70,6 @@ export const PROVIDERS = {
     limits: { rpm: 30, tpm: 60_000, rpd: 14_400 },
     contextLimit: "router",
   },
-  groq: {
-    label: "Groq",
-    description: "Fast free-tier inference (https://console.groq.com)",
-    protocol: "openai",
-    envPrefix: "GROQ",
-    baseUrlDefault: "https://api.groq.com/openai/v1",
-    modelDefault: "qwen/qwen3.8-27b",
-    limits: { rpm: 10, tpm: 8_000, rpd: 100 },
-    contextLimit: "router",
-  },
   gemini: {
     label: "Gemini",
     description: "Google Gemini free tier (https://aistudio.google.com)",
@@ -111,6 +101,16 @@ export const PROVIDERS = {
     baseUrlDefault: "https://integrate.api.nvidia.com/v1",
     modelDefault: "nvidia/nemotron-3.5-super-vl-120b-a12b",
     limits: { rpm: 40, tpm: 40_000, rpd: 1_000 },
+  },
+  groq: {
+    label: "Groq",
+    description: "Fast free-tier GPT-OSS inference (https://console.groq.com)",
+    protocol: "openai",
+    envPrefix: "GROQ",
+    baseUrlDefault: "https://api.groq.com/openai/v1",
+    modelDefault: "openai/gpt-oss-120b",
+    limits: { rpm: 10, tpm: 8_000, rpd: 100 },
+    contextLimit: "router",
   },
   huggingface: {
     label: "Hugging Face",
