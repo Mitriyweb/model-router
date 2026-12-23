@@ -77,7 +77,7 @@ export const PROVIDERS = {
     envPrefix: "GROQ",
     baseUrlDefault: "https://api.groq.com/openai/v1",
     modelDefault: "qwen/qwen3.8-27b",
-    limits: { rpm: 30, tpm: 6_000, rpd: 14_400 },
+    limits: { rpm: 10, tpm: 8_000, rpd: 100 },
     contextLimit: "router",
   },
   gemini: {

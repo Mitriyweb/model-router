@@ -7,14 +7,16 @@ Universal AI proxy with Anthropic and OpenAI APIs that lets **Claude Code**, **C
 | Provider | Free Tier Limit | API Type | Best For |
 |---|---|---|---|
 | **Cerebras** | Trial: 1M+ tokens / day | OpenAI-compatible | Ultra-fast Qwen 3.8 27B inference |
-| **Groq** | 30 RPM / 6k TPM / 14.4k RPD | OpenAI-compatible | Instant streaming and fast tool calling |
+| **Groq** | 10 RPM / 8k TPM / 100 RPD | OpenAI-compatible | Fast multimodal Qwen 3.8 27B preview with tool calling |
 | **Google Gemini** | 15 RPM / 1M TPM / 1.5k RPD | Gemini API | Large context windows (>4k tokens) |
 | **OpenRouter** | 20 RPM / 50 RPD (free models) | OpenAI-compatible | Broad selection of open models |
 | **NVIDIA NIM** | 40 RPM / 1,000 requests | OpenAI-compatible | 90+ models (Llama, DeepSeek, Phi) |
 | **Hugging Face** | Varies by upstream provider | OpenAI-compatible | Access models via HF Inference Providers (Groq, Cerebras, Together, etc.) |
 | **Cloudflare AI** | 60 RPM / 10k RPD | Cloudflare AI | Serverless edge inference |
-| **Cohere** | 10 RPM / 100 RPD | Cohere Chat v2 | Command A+ with advanced RAG, vision, and tool-use |
+| **Cohere** | 10 RPM / 100 RPD | Cohere Chat v2 | Command A+ with advanced RAG, vision, and tool use |
 | **Local (Ollama)** | Unlimited | OpenAI-compatible | Fully offline & private execution |
+
+> **Groq model note:** the default `qwen/qwen3.8-27b` is currently a Preview model. Groq warns that Preview models may be discontinued at short notice. Groq also lists stable GPT-OSS models, but those are text-only and therefore are not drop-in replacements for image-capable requests. Override `GROQ_MODEL` if you prefer a different supported model.
 
 ---
 

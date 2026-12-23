@@ -38,3 +38,12 @@ The system SHALL use these provider model defaults: Cerebras `qwen-3.8-27b`, Gro
 
 - **WHEN** a fresh configuration is generated
 - **THEN** OpenRouter SHALL use its free-model alias, Hugging Face SHALL leave the model unset and require explicit selection, and Local SHALL retain its Ollama-compatible default
+
+### Requirement: Groq free-tier default limits
+
+The system SHALL default Groq rate limits to 10 requests per minute, 8,000 tokens per minute, and 100 requests per day, matching the published Groq Free Plan limits for the configured model.
+
+#### Scenario: Fresh configuration uses Groq Free Plan limits
+
+- **WHEN** the application loads configuration without explicit Groq rate-limit overrides
+- **THEN** Groq SHALL resolve to 10 RPM, 8,000 TPM, and 100 RPD

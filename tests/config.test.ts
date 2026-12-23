@@ -18,6 +18,7 @@ describe("config validation", () => {
     expect(result.providers.cerebras.model).toBe("qwen-3.8-27b");
     expect(result.providers.gemini.model).toBe("gemini-3.8-flash");
     expect(result.providers.groq.model).toBe("qwen/qwen3.8-27b");
+    expect(result.providers.groq.limits).toEqual({ rpm: 10, tpm: 8_000, rpd: 100 });
     expect(result.providers.nvidia.model).toBe("nvidia/nemotron-3.5-super-vl-120b-a12b");
     expect(result.providers.cloudflare.model).toBe("@cf/qwen/qwen3.8-27b");
     expect(result.providers.cohere.model).toBe("command-a-plus-05-2026");

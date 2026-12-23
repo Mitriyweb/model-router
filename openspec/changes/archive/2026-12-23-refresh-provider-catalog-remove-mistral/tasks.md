@@ -15,3 +15,4 @@
 - [x] 3.1 Update README, AGENTS.md, and GitHub Pages provider counts, model examples, provider lists, and fallback examples.
 - [x] 3.2 Validate the OpenSpec change and confirm no runtime Mistral-provider references remain.
 - [x] 3.3 Run Codex review, fix findings, then execute the repository review-and-commit skill workflow.
+- [x] 3.4 Align Groq default rate limits with the published Free Plan and document the Preview-model caveat.
