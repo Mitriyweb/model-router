@@ -1,20 +1,19 @@
 # model-router
 
-Universal AI proxy with Anthropic and OpenAI APIs that lets **Claude Code**, **Codex**, **Agent Team**, **ZeroClaw**, **Aider**, **Cline (Roo Code)**, **Cursor**, **mini-agent**, and custom Chat UIs run on **10 free-tier and local LLM providers** with automatic fallback, caching, and rate limiting.
+Universal AI proxy with Anthropic and OpenAI APIs that lets **Claude Code**, **Codex**, **Agent Team**, **ZeroClaw**, **Aider**, **Cline (Roo Code)**, **Cursor**, **mini-agent**, and custom Chat UIs run on **9 free-tier and local LLM providers** with automatic fallback, caching, and rate limiting.
 
 ## Supported Providers
 
 | Provider | Free Tier Limit | API Type | Best For |
 |---|---|---|---|
-| **Cerebras** | Trial: 1M+ tokens / day | OpenAI-compatible | Ultra-fast Llama-3.3-70b batch processing |
+| **Cerebras** | Trial: 1M+ tokens / day | OpenAI-compatible | Ultra-fast Qwen 3.8 27B inference |
 | **Groq** | 30 RPM / 6k TPM / 14.4k RPD | OpenAI-compatible | Instant streaming and fast tool calling |
 | **Google Gemini** | 15 RPM / 1M TPM / 1.5k RPD | Gemini API | Large context windows (>4k tokens) |
 | **OpenRouter** | 20 RPM / 50 RPD (free models) | OpenAI-compatible | Broad selection of open models |
-| **Mistral AI** | 2 RPM / 500k TPM / ~1B tpm/mo | OpenAI-compatible | Codestral & Mistral Large |
 | **NVIDIA NIM** | 40 RPM / 1,000 requests | OpenAI-compatible | 90+ models (Llama, DeepSeek, Phi) |
 | **Hugging Face** | Varies by upstream provider | OpenAI-compatible | Access models via HF Inference Providers (Groq, Cerebras, Together, etc.) |
 | **Cloudflare AI** | 60 RPM / 10k RPD | Cloudflare AI | Serverless edge inference |
-| **Cohere** | 10 RPM / 100 RPD | Cohere Chat v2 | Command R+ with advanced RAG & tool-use |
+| **Cohere** | 10 RPM / 100 RPD | Cohere Chat v2 | Command A+ with advanced RAG, vision, and tool-use |
 | **Local (Ollama)** | Unlimited | OpenAI-compatible | Fully offline & private execution |
 
 ---
@@ -42,7 +41,7 @@ Both endpoints accept compressed request bodies — send `Content-Encoding: gzip
 | `GET /health` | Health check |
 | `POST /reset`, `/reset-state`, `/v1/reset` | Reset rate-limiter state (requires `ROUTER_AUTH_TOKEN`) |
 
-Per-provider routes are also available: `POST /v1/providers/{provider}/messages` and `POST /v1/providers/{provider}/chat/completions`, where `{provider}` is any registered tier (for example `groq`). The same tier can be selected with the `x-router-provider` / `x-router-tier` header or with a provider-prefixed model name such as `groq/llama-3.3-70b-versatile`. `x-router-private: true` restricts routing to the local tier, and `x-router-auth-token` is accepted on the reset endpoints. Every response carries `x-request-id` and `x-router-tier`.
+Per-provider routes are also available: `POST /v1/providers/{provider}/messages` and `POST /v1/providers/{provider}/chat/completions`, where `{provider}` is any registered tier (for example `groq`). The same tier can be selected with the `x-router-provider` / `x-router-tier` header or with a provider-prefixed model name such as `groq/qwen/qwen3.8-27b`. `x-router-private: true` restricts routing to the local tier, and `x-router-auth-token` is accepted on the reset endpoints. Every response carries `x-request-id` and `x-router-tier`.
 
 Copy `.env.example` to `.env` to configure providers and router behavior. The generated example is the source of truth for all supported variables; the most relevant router settings are `FALLBACK_ORDER`, `ROUTER_STRICT_FALLBACK_ORDER`, `ROUTER_DISABLE_CACHE`, `ROUTER_CACHE_TTL_MS`, `ROUTER_CACHE_MAX_ENTRIES`, `ROUTER_HOST`, `PORT`, `LOG_LEVEL`, `ROUTER_AUTH_TOKEN`, `ROUTER_MAX_BODY_BYTES`, `ROUTER_CORS_ORIGIN`, `ROUTER_MAX_CONTEXT_TOKENS`, and `RATE_LIMIT_STATE_FILE`. Run `model-router --help` for a compact reference.
 
@@ -140,7 +139,7 @@ aider --model openai/model-router-auto
 - **Provider**: `OpenAI Compatible`
 - **Base URL**: `http://localhost:8787/v1`
 - **API Key**: `dummy`
-- **Model ID**: `model-router-auto` (or `codestral-latest`, `llama-3.3-70b`, `gemini-3.7-flash`)
+- **Model ID**: `model-router-auto` (or `qwen-3.8-27b`, `qwen/qwen3.8-27b`, `gemini-3.8-flash`)
 
 ---
 
@@ -294,7 +293,7 @@ bun run build:all
 
 ### E2E Adapter Testing
 
-`model-router` includes dedicated End-to-End (E2E) tests for each adapter (`cerebras`, `cloudflare`, `cohere`, `gemini`, `groq`, `huggingface`, `local`, `mistral`, `nvidia`, `openrouter`).
+`model-router` includes dedicated End-to-End (E2E) tests for each adapter (`cerebras`, `cloudflare`, `cohere`, `gemini`, `groq`, `huggingface`, `local`, `nvidia`, `openrouter`).
 
 - **CI & Pre-commit Safety**: E2E tests do NOT run during CI (`bun test` or `bun run validate`) or pre-commit hooks to avoid consuming provider quotas or failing build pipelines without credentials.
 - **Direct Live Verification**: Running `bun run test:e2e` sets `RUN_E2E=true` and directly issues requests via each adapter's `send()` and `sendStream()` methods to confirm API connectivity, authentication, and correct response translation.

@@ -20,9 +20,9 @@ describe("Server API Endpoints & Provider Specific Routing", () => {
       cleanModel: undefined,
     });
 
-    expect(parseModelTierOverride("groq/llama-3.3-70b-versatile")).toEqual({
+    expect(parseModelTierOverride("groq/qwen/qwen3.8-27b")).toEqual({
       tier: "groq",
-      cleanModel: "llama-3.3-70b-versatile",
+      cleanModel: "qwen/qwen3.8-27b",
     });
 
     expect(parseModelTierOverride("openrouter/anthropic/claude-sonnet-4")).toEqual({
@@ -40,9 +40,9 @@ describe("Server API Endpoints & Provider Specific Routing", () => {
       cleanModel: "qwen2.5-coder:7b",
     });
 
-    expect(parseModelTierOverride("llama-3.3-70b")).toEqual({
+    expect(parseModelTierOverride("qwen-3.8-27b")).toEqual({
       tier: undefined,
-      cleanModel: "llama-3.3-70b",
+      cleanModel: "qwen-3.8-27b",
     });
   });
 
@@ -73,6 +73,8 @@ describe("Server API Endpoints & Provider Specific Routing", () => {
     expect(modelIds).toContain("model-router-auto");
     expect(modelIds).toContain("groq");
     expect(modelIds).toContain("cerebras");
+    expect(modelIds).not.toContain("mistral");
+    expect(modelIds).not.toContain("mistral-large-latest");
 
     const autoModel = json.data.find((m: any) => m.id === "model-router-auto");
     expect(autoModel.configured).toBe(true);

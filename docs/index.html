@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>model-router — Universal Free LLM Proxy</title>
-  <meta name="description" content="Universal AI proxy with Anthropic and OpenAI APIs. Run Claude Code, Codex, Agent Team, ZeroClaw, Aider, Cline, and mini-agent on 10 free-tier and local LLM providers, with automatic fallback, caching, and rate limiting." />
+  <meta name="description" content="Universal AI proxy with Anthropic and OpenAI APIs. Run Claude Code, Codex, Agent Team, ZeroClaw, Aider, Cline, and mini-agent on 9 free-tier and local LLM providers, with automatic fallback, caching, and rate limiting." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -225,9 +225,9 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="badge">Open Source · Free Tier · 10 Providers</div>
+  <div class="badge">Open Source · Free Tier · 9 Providers</div>
   <h1>Universal <span class="grad">Free LLM</span> Proxy</h1>
-  <p>Run Claude Code, Codex, Agent Team, ZeroClaw, Aider, Cline, and mini-agent on <strong>10 free-tier and local providers</strong> instead of paying for the Claude API.</p>
+  <p>Run Claude Code, Codex, Agent Team, ZeroClaw, Aider, Cline, and mini-agent on <strong>9 free-tier and local providers</strong> instead of paying for the Claude API.</p>
   <div class="hero-actions">
     <a class="btn-primary" href="https://github.com/Mitriyweb/model-router" target="_blank" rel="noopener">View on GitHub</a>
     <a class="btn-secondary" href="#claude-code">Claude Code Setup</a>
@@ -267,7 +267,7 @@
 
 <!-- STATS -->
 <div class="stats">
-  <div class="stat"><div class="stat-num"><span class="accent">10</span></div><div class="stat-label">Free providers</div></div>
+  <div class="stat"><div class="stat-num"><span class="accent">9</span></div><div class="stat-label">Free providers</div></div>
   <div class="stat"><div class="stat-num"><span class="accent">2</span></div><div class="stat-label">API formats (Anthropic + OpenAI)</div></div>
   <div class="stat"><div class="stat-num"><span class="accent">$0</span></div><div class="stat-label">Monthly API cost possible</div></div>
   <div class="stat"><div class="stat-num"><span class="accent">1M+</span></div><div class="stat-label">Tokens/day (Cerebras trial)</div></div>
@@ -281,22 +281,17 @@
     <div class="provider-card">
       <div class="provider-header"><span class="provider-name">Cerebras</span><span class="provider-tag free">Trial</span></div>
       <div class="provider-limit">1M+ tokens / day</div>
-      <div class="provider-desc">Ultra-fast Llama-3.3-70b, trial-tier daily budget with finite usage</div>
+      <div class="provider-desc">Ultra-fast Qwen 3.8 27B, trial-tier daily budget with finite usage</div>
     </div>
     <div class="provider-card">
       <div class="provider-header"><span class="provider-name">Groq</span><span class="provider-tag free">Free</span></div>
       <div class="provider-limit">30 RPM / 6k TPM / 14.4k RPD</div>
-      <div class="provider-desc">Instant streaming and fast tool calling via Llama, Gemma, Mistral</div>
+      <div class="provider-desc">Instant streaming and fast tool calling via Qwen, Llama, Gemma</div>
     </div>
     <div class="provider-card">
       <div class="provider-header"><span class="provider-name">Google Gemini</span><span class="provider-tag free">Free</span></div>
       <div class="provider-limit">15 RPM / 1M TPM / 1.5k RPD</div>
-      <div class="provider-desc">Best for large context windows (&gt;4k tokens) via Gemini 2.5 Flash</div>
-    </div>
-    <div class="provider-card">
-      <div class="provider-header"><span class="provider-name">Mistral AI</span><span class="provider-tag free">Free</span></div>
-      <div class="provider-limit">2 RPM / 500k TPM / ~1B tokens/month</div>
-      <div class="provider-desc">Codestral for code generation, Mistral Large for reasoning</div>
+      <div class="provider-desc">Best for large context windows (&gt;4k tokens) via Gemini 3.8 Flash</div>
     </div>
     <div class="provider-card">
       <div class="provider-header"><span class="provider-name">OpenRouter</span><span class="provider-tag free">Free</span></div>
@@ -326,7 +321,7 @@
     <div class="provider-card">
       <div class="provider-header"><span class="provider-name">Local (Ollama)</span><span class="provider-tag">Unlimited</span></div>
       <div class="provider-limit">No limits, fully offline</div>
-      <div class="provider-desc">Any Ollama model — Qwen2.5-Coder, Mistral, Llama 3.2 and more</div>
+      <div class="provider-desc">Any Ollama model — Qwen2.5-Coder, Llama 3.2 and more</div>
     </div>
   </div>
 </section>
@@ -334,7 +329,7 @@
 <!-- HOW IT WORKS -->
 <section>
   <h2>How It Works</h2>
-  <p class="section-sub">One proxy, two API formats, ten providers — route table, fallback, cache and rate limits built in.</p>
+  <p class="section-sub">One proxy, two API formats, nine providers — route table, fallback, cache and rate limits built in.</p>
   <div class="arch">
 <pre>
   <span class="hi">Claude Code / Codex / Agent Team</span>   <span class="hi">ZeroClaw / Aider / mini-agent</span>
@@ -350,9 +345,9 @@
                          │
         ┌────────────────┼────────────────┐
         ▼                ▼                ▼
-  <span class="hi3">Mistral</span>         <span class="hi3">Cerebras</span>          <span class="hi3">Groq</span>
-  <span class="hi3">Gemini</span>           <span class="hi3">OpenRouter</span>      <span class="hi3">Ollama</span>
-  <span class="hi3">Hugging Face</span>     ...and 3 more
+  <span class="hi3">Cerebras</span>         <span class="hi3">Groq</span>             <span class="hi3">Gemini</span>
+  <span class="hi3">OpenRouter</span>      <span class="hi3">NVIDIA</span>            <span class="hi3">Cloudflare</span>
+  <span class="hi3">Hugging Face</span>     <span class="hi3">Cohere</span>            <span class="hi3">Ollama</span>
 </pre>
   </div>
 </section>
@@ -395,7 +390,7 @@
         <span class="val">x-router-provider</span>: groq<br>
         <span class="val">x-router-tier</span>: gemini<br>
         <span class="val">x-router-private</span>: true<br>
-        model: <span class="val">groq/llama-3.3-70b-versatile</span>
+        model: <span class="val">groq/qwen/qwen3.8-27b</span>
       </div>
       <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.8rem">Pin one provider, restrict to local Ollama, or prefix the model name.</p>
     </div>
@@ -404,7 +399,7 @@
     <div style="font-weight:600;margin-bottom:0.6rem">Runtime configuration</div>
     <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem">Both request APIs accept <code style="color:#e06c75">gzip</code>, <code style="color:#e06c75">deflate</code>, and <code style="color:#e06c75">br</code> bodies, capped after decompression by <code style="color:#e06c75">ROUTER_MAX_BODY_BYTES</code>. Copy <code style="color:#e06c75">.env.example</code> to <code style="color:#e06c75">.env</code> to configure providers and router behavior. Logs go to stdout/stderr; <code style="color:#e06c75">LOG_LEVEL=info</code> (default) prints startup and routing messages, <code style="color:#e06c75">debug</code> adds detail, and <code style="color:#e06c75">silent</code> disables them.</p>
     <div class="code-block" style="margin-bottom:0">
-      <span class="val">FALLBACK_ORDER</span>=cerebras,groq,gemini,openrouter,mistral,nvidia,huggingface,cloudflare,cohere,local<br>
+      <span class="val">FALLBACK_ORDER</span>=cerebras,groq,gemini,openrouter,nvidia,huggingface,cloudflare,cohere,local<br>
       <span class="val">ROUTER_HOST</span>=127.0.0.1<br>
       <span class="val">LOG_LEVEL</span>=info<br>
       <span class="val">ROUTER_DISABLE_CACHE</span>=false<br>
@@ -464,8 +459,8 @@
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem">
     <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem">
       <div style="font-weight:600;margin-bottom:0.6rem">Why does it show "Opus 5"?</div>
-      <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.6">Claude Code's UI displays its own model labels regardless of the backend. Your requests are actually processed by whichever free provider is active (Mistral, Groq, etc.).</p>
-      <p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.6rem">To verify, check the process terminal or log file — it logs <code style="color:#e06c75">[router] streaming via mistral</code> for every request when <code style="color:#e06c75">LOG_LEVEL=info</code> or <code style="color:#e06c75">debug</code>.</p>
+      <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.6">Claude Code's UI displays its own model labels regardless of the backend. Your requests are actually processed by whichever free provider is active (Groq, Gemini, etc.).</p>
+      <p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.6rem">To verify, check the process terminal or log file — it logs <code style="color:#e06c75">[router] streaming via groq</code> for every request when <code style="color:#e06c75">LOG_LEVEL=info</code> or <code style="color:#e06c75">debug</code>.</p>
     </div>
     <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem">
       <div style="font-weight:600;margin-bottom:0.6rem">How to verify the active provider?</div>
@@ -473,13 +468,13 @@
         <span class="cmd2">curl</span> http://localhost:8787/status
       </div>
       <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.6">Shows request counts, token usage, and cache statistics per provider in real time. Each response also includes an <code style="color:#e06c75">x-router-tier</code> header with the provider that handled it.</p>
-      <p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.6rem">Or ask inside Claude Code: <em>"What model are you?"</em> — Mistral will answer with its identity.</p>
+      <p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.6rem">Or ask inside Claude Code: <em>"What model are you?"</em> — the active provider will answer with its identity.</p>
     </div>
     <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem">
       <div style="font-weight:600;margin-bottom:0.6rem">Got 502 errors?</div>
       <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.6">You hit the rate limit of your only active provider. Fix: add more provider keys to <code style="color:#e06c75">.env</code> and set a fallback chain:</p>
       <div class="code-block" style="margin-top:0.6rem">
-        <span class="val">FALLBACK_ORDER</span>=mistral,groq,gemini,cerebras
+        <span class="val">FALLBACK_ORDER</span>=groq,gemini,cerebras
       </div>
     </div>
   </div>

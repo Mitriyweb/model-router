@@ -6,6 +6,8 @@ describe("provider registry", () => {
   it("derives tiers, adapters and config from the registry", () => {
     expect(VALID_TIERS as readonly string[]).toEqual(Object.keys(PROVIDERS));
     expect(Object.keys(adapters)).toEqual(VALID_TIERS);
+    expect(VALID_TIERS).toHaveLength(9);
+    expect(VALID_TIERS as readonly string[]).not.toContain("mistral");
 
     for (const tier of VALID_TIERS) {
       expect(config[tier]).toBeDefined();

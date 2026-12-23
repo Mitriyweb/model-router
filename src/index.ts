@@ -39,7 +39,7 @@ const args = process.argv.slice(2);
 
 if (args.includes("--help") || args.includes("-h")) {
   console.log(`
-model-router - Universal proxy with Anthropic and OpenAI APIs for 10 free-tier and local LLM providers
+model-router - Universal proxy with Anthropic and OpenAI APIs for 9 free-tier and local LLM providers
 
 Usage:
   model-router [options]
@@ -53,7 +53,7 @@ Options:
 
 Provider credentials (set the ones you use; see .env.example for all options):
   CEREBRAS_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY,
-  MISTRAL_API_KEY, NVIDIA_API_KEY, HF_API_KEY, COHERE_API_KEY,
+  NVIDIA_API_KEY, HF_API_KEY, COHERE_API_KEY,
   CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, LOCAL_BASE_URL
 
 Router settings:

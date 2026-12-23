@@ -11,7 +11,6 @@ import type { NormalizedRequest } from "../src/types";
 
 const cerebrasAdapter = adapters.cerebras;
 const groqAdapter = adapters.groq;
-const mistralAdapter = adapters.mistral;
 
 describe("router", () => {
   it("estimates token counts consistently", () => {
@@ -41,7 +40,6 @@ describe("router", () => {
       "groq",
       "gemini",
       "openrouter",
-      "mistral",
       "nvidia",
       "cloudflare",
       "cohere",
@@ -74,11 +72,11 @@ describe("router", () => {
 
     const originalFallback = [...config.fallbackOrder];
     const originalHasCustom = config.hasCustomFallbackOrder;
-    config.fallbackOrder = ["gemini", "openrouter", "mistral"];
+    config.fallbackOrder = ["gemini", "openrouter", "groq"];
     config.hasCustomFallbackOrder = true;
 
     try {
-      expect(planTierOrder(req, 5000)).toEqual(["gemini", "openrouter", "mistral"]);
+      expect(planTierOrder(req, 5000)).toEqual(["gemini", "openrouter", "groq"]);
     } finally {
       config.fallbackOrder = originalFallback;
       config.hasCustomFallbackOrder = originalHasCustom;
@@ -443,7 +441,7 @@ describe("router", () => {
           JSON.stringify({
             error: {
               message:
-                'Gemini request failed for model "gemini-3.7-flash": Resource has been exhausted (e.g. check quota).',
+                'Gemini request failed for model "gemini-3.8-flash": Resource has been exhausted (e.g. check quota).',
               code: 429,
             },
           }),
@@ -465,19 +463,5 @@ describe("router", () => {
       config.fallbackOrder = originalFallback;
       await rateLimiter.reset();
     }
-  });
-
-  it("prunes large requests for Mistral when estimated tokens exceed target limit", () => {
-    const req: NormalizedRequest = {
-      systemPrompt: "System",
-      messages: Array.from({ length: 50 }, (_, i) => ({
-        role: i % 2 === 0 ? "user" : "assistant",
-        content: `Message block ${i}: ${"hello world ".repeat(20)}`,
-      })),
-      tools: [],
-      stream: false,
-    };
-
-    expect(mistralAdapter.canHandle(req, estimateTokens(req))).toBe(true);
   });
 });

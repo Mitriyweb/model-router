@@ -9,7 +9,6 @@ const cerebrasAdapter = adapters.cerebras;
 const cloudflareAdapter = adapters.cloudflare;
 const groqAdapter = adapters.groq;
 const localAdapter = adapters.local;
-const mistralAdapter = adapters.mistral;
 const nvidiaAdapter = adapters.nvidia;
 const openrouterAdapter = adapters.openrouter;
 
@@ -143,15 +142,6 @@ describe.skipIf(!shouldRunE2E)("E2E Provider Adapter Tests", () => {
     "cerebras adapter direct connection",
     async () => {
       await testAdapter(cerebrasAdapter);
-    },
-    E2E_TIMEOUT_MS,
-  );
-
-  const mistralEnabled = isKeyValid(config.mistral.apiKey);
-  test.skipIf(!mistralEnabled)(
-    "mistral adapter direct connection",
-    async () => {
-      await testAdapter(mistralAdapter);
     },
     E2E_TIMEOUT_MS,
   );

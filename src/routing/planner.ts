@@ -16,11 +16,10 @@ export interface RoutePlan {
 
 /**
  * Preferred order for large contexts: Gemini Flash first for its TPM budget,
- * then Mistral for its large free quota, then the usual order.
+ * then the remaining providers in the default large-context order.
  */
 const LARGE_CONTEXT_ORDER: TierName[] = [
   "gemini",
-  "mistral",
   "cerebras",
   "openrouter",
   "groq",

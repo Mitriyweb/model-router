@@ -1,11 +1,11 @@
 # model-router
 
-Universal AI proxy that routes Claude Code, Codex, Agent Team, ZeroClaw, Aider, Cline, mini-agent, and any OpenAI-compatible client through **10 free-tier and local LLM providers** — automatically with fallback, caching, and rate limiting.
+Universal AI proxy that routes Claude Code, Codex, Agent Team, ZeroClaw, Aider, Cline, mini-agent, and any OpenAI-compatible client through **9 free-tier and local LLM providers** — automatically with fallback, caching, and rate limiting.
 
 ## Key Features
 
 - **Dual API**: Anthropic (`/v1/messages`) + OpenAI (`/v1/chat/completions`, `/v1/models`) on the same port
-- **10 providers**: Cerebras, Groq, Gemini, OpenRouter, Mistral, NVIDIA NIM, Hugging Face, Cloudflare AI, Cohere, Local (Ollama)
+- **9 providers**: Cerebras, Groq, Gemini, OpenRouter, NVIDIA NIM, Hugging Face, Cloudflare AI, Cohere, Local (Ollama)
 - **Automatic fallback**: Tries providers in order, skips rate-limited or unconfigured ones
 - **SHA-256 cache**: TTL/LRU eviction, model-aware key, statistics in `/status`
 - **SSE streaming**: Anthropic and OpenAI event formats, bidirectional converters
@@ -23,7 +23,7 @@ model-router/
 │   │   ├── openaiCompatible.ts  # Shared OpenAI request/response converters
 │   │   ├── gemini.ts            # Google Gemini (native API)
 │   │   ├── cohere.ts            # Cohere Chat v2
-│   │   └── cerebras.ts, groq.ts, mistral.ts, nvidia.ts, cloudflare.ts,
+│   │   └── cerebras.ts, groq.ts, nvidia.ts, cloudflare.ts,
 │   │       openrouter.ts, huggingface.ts, local.ts  # thin re-export shims
 │   ├── providers/             # Declarative provider registry and factories
 │   │   ├── definitions.ts     # Single source of truth for providers and limits
@@ -164,7 +164,7 @@ Copy `.env.example` to `.env` and fill in keys for providers you want to use. `.
 
 Key settings:
 ```bash
-FALLBACK_ORDER=cerebras,groq,gemini,openrouter,mistral,nvidia,huggingface,cloudflare,cohere,local
+FALLBACK_ORDER=cerebras,groq,gemini,openrouter,nvidia,huggingface,cloudflare,cohere,local
 PORT=8787
 ROUTER_HOST=127.0.0.1
 LOG_LEVEL=info

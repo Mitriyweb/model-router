@@ -49,7 +49,7 @@ describe("OpenAI compatibility and streaming", () => {
       id: "msg_abc123",
       type: "message",
       role: "assistant",
-      model: "llama-3.3-70b",
+      model: "qwen-3.8-27b",
       content: [{ type: "text", text: "Hello from model!" }],
       stop_reason: "end_turn",
       usage: { input_tokens: 12, output_tokens: 8 },
@@ -126,7 +126,7 @@ describe("OpenAI compatibility and streaming", () => {
     const source = new ReadableStream<Uint8Array>({
       start(controller) {
         const writer = new AnthropicSSEWriter(controller);
-        writer.start("codestral-latest", "msg_test_sse", 10);
+        writer.start("qwen-3.8-27b", "msg_test_sse", 10);
         writer.startText();
         writer.textDelta("Hi");
         writer.textDelta(" there");

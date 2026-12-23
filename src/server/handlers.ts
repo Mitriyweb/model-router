@@ -233,19 +233,6 @@ export function handleModels(ctx: RequestContext): Response {
     }
   }
 
-  const knownExtraModels: { id: string; owned_by: TierName }[] = [
-    { id: "mistral-large-latest", owned_by: "mistral" },
-  ];
-  for (const extra of knownExtraModels) {
-    modelsMap.set(extra.id, {
-      id: extra.id,
-      object: "model",
-      created: 1700000000,
-      owned_by: extra.owned_by,
-      configured: hasCredentials(extra.owned_by),
-    });
-  }
-
   return jsonResponse({ object: "list", data: Array.from(modelsMap.values()) }, ctx);
 }
 

@@ -15,8 +15,15 @@ describe("config validation", () => {
     expect(result.corsOrigin).toBe("");
     expect(result.fallbackOrder).toEqual(VALID_TIERS);
     expect(Object.keys(result.providers)).toEqual(VALID_TIERS);
-    expect(result.providers.cerebras.model).toBe("llama-3.3-70b");
-    expect(result.providers.gemini.model).toBe("gemini-3.7-flash");
+    expect(result.providers.cerebras.model).toBe("qwen-3.8-27b");
+    expect(result.providers.gemini.model).toBe("gemini-3.8-flash");
+    expect(result.providers.groq.model).toBe("qwen/qwen3.8-27b");
+    expect(result.providers.nvidia.model).toBe("nvidia/nemotron-3.5-super-vl-120b-a12b");
+    expect(result.providers.cloudflare.model).toBe("@cf/qwen/qwen3.8-27b");
+    expect(result.providers.cohere.model).toBe("command-a-plus-05-2026");
+    expect(result.providers.openrouter.model).toBe("openrouter/free");
+    expect(result.providers.huggingface.model).toBe("");
+    expect(result.providers.local.model).toBe("qwen2.5-coder:7b");
   });
 
   it("reports every invalid value in one readable error", () => {

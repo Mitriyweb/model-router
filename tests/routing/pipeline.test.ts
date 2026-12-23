@@ -37,12 +37,11 @@ afterEach(async () => {
 });
 
 describe("planner", () => {
-  it("prefers Gemini then Mistral for large contexts", () => {
+  it("prefers Gemini for large contexts", () => {
     config.hasCustomFallbackOrder = false;
 
     expect(planTierOrder(baseReq, 5000)).toEqual([
       "gemini",
-      "mistral",
       "cerebras",
       "openrouter",
       "groq",
